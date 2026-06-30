@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /yuyue-simple/
+
+# 后台入口
+RewriteRule ^admin$ public/admin.php [L]
+RewriteRule ^login$ public/login.php [L]
+RewriteRule ^install$ public/install.php [L]
+
+# 静态资源
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+# 其他请求转发到 index
+RewriteRule ^$ public/index.php [L]

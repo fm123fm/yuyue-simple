@@ -1,0 +1,175 @@
+<?php
+/**
+ * 预约项目管理
+ */
+$pageTitle = '预约项目';
+$p = $_GET['p'] ?? 'reservation';
+$act = $_GET['act'] ?? 'list';
+$id  = (int)($_GET['id'] ?? 0);
+
+if ($act === 'save') {
+    $classid = (int)($_POST['classid'] ?? 0);
+    $title   = trim($_POST['title'] ?? '');
+    $text    = trim($_POST['text'] ?? '');
+    $img     = trim($_POST['img'] ?? '');
+    $price   = (float)($_POST['price'] ?? 0);
+    $paiid   = (int)($_POST['paiid'] ?? 0);
+    $status  = (int)($_POST['status'] ?? 1);
+    
+    if (empty($title) || $classid == 0) {
+        flash('error', '请填写完整信息');
+        redirect('admin.php?p=reservation');
+    }
+    
+    if ($id > 0) {
+        execute("UPDATE general_yuyue_list SET classid=?, title=?, text=?, img=?, price=?, paiid=?, status=? WHERE id=?", [$classid, $title, $text, $img, $price, $paiid, $status, $id]);
+        writeLog("编辑项目：{$title}");
+    } else {
+        execute("INSERT INTO general_yuyue_list (classid, title, text, img, price, paiid, status, addtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", [$classid, $title, $text, $img, $price, $paiid, $status, time()]);
+        writeLog("新增项目：{$title}");
+    }
+    flash('success', '保存成功');
+    redirect('admin.php?p=reservation');
+}
+
+if ($act === 'del') {
+    $row = fetch("SELECT * FROM general_yuyue_list WHERE id=?", [$id]);
+    if ($row) {
+        execute("DELETE FROM general_yuyue_list WHERE id=?", [$id]);
+        writeLog("删除项目：{$row['title']}");
+        flash('success', '已删除');
+    }
+    redirect('admin.php?p=reservation');
+}
+
+if ($act === 'edit') {
+    $row = fetch("SELECT * FROM general_yuyue_list WHERE id=?", [$id]);
+    if (!$row) { flash('error','项目不存在'); redirect('admin.php?p=reservation'); }
+    $classes = fetchAll("SELECT * FROM general_yuyue_class WHERE status=1 ORDER BY paiid DESC");
+    ?>
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head><meta charset="UTF-8"><title>编辑项目</title><link rel="stylesheet" href="../public/assets/admin.css"></head>
+    <body>
+    <?php include APP_PATH . 'admin/view/layout.html'; ?>
+    <div class="content">
+        <div class="page-header"><h2>编辑项目</h2></div>
+        <div class="card">
+            <form method="post" action="admin.php?p=reservation&act=save&id=<?= $id ?>">
+                <div class="form-group">
+                    <label class="form-label required">所属分类</label>
+                    <select name="classid" class="form-control" required>
+                        <option value="">请选择分类</option>
+                        <?php foreach ($classes as $c): ?>
+                            <option value="<?= $c['id'] ?>" <?= $row['classid']==$c['id']?'selected':'' ?>><?= h($c['title']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label required">项目名称</label>
+                    <input type="text" name="title" class="form-control" value="<?= h($row['title']) ?>" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">项目描述</label>
+                    <textarea name="text" class="form-control" rows="3"><?= h($row['text']) ?></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">图片URL</label>
+                    <input type="text" name="img" class="form-control" value="<?= h($row['img']) ?>" placeholder="https://...">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">价格</label>
+                        <input type="number" name="price" class="form-control" step="0.01" value="<?= $row['price'] ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">排序</label>
+                        <input type="number" name="paiid" class="form-control" value="<?= $row['paiid'] ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-control">
+                            <option value="1" <?= $row['status']==1?'selected':'' ?>>启用</option>
+                            <option value="0" <?= $row['status']==0?'selected':'' ?>>禁用</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">保存</button>
+                    <a href="admin.php?p=reservation" class="btn btn-default">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+$classid = (int)($_GET['classid'] ?? 0);
+$where = '1=1'; $params = [];
+if ($classid > 0) { $where .= ' AND l.classid=?'; $params[] = $classid; }
+
+$list = fetchAll("SELECT l.*, c.title AS class_title FROM general_yuyue_list l
+                  LEFT JOIN general_yuyue_class c ON c.id=l.classid
+                  WHERE $where ORDER BY l.paiid DESC, l.id DESC", $params);
+$classes = fetchAll("SELECT * FROM general_yuyue_class WHERE status=1 ORDER BY paiid DESC");
+$success = flash('success');
+$error = flash('error');
+?>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title><?= $pageTitle ?></title>
+<link rel="stylesheet" href="../public/assets/admin.css">
+</head>
+<body>
+<?php include APP_PATH . 'admin/view/layout.html'; ?>
+<div class="content">
+    <div class="page-header"><h2>📋 <?= $pageTitle ?></h2></div>
+    <?php if ($success): ?><div class="alert alert-success"><?= h($success) ?></div><?php endif; ?>
+    <?php if ($error): ?><div class="alert alert-error"><?= h($error) ?></div><?php endif; ?>
+
+    <div class="toolbar">
+        <a href="admin.php?p=reservation&act=edit&id=0" class="btn btn-primary">+ 新增项目</a>
+        <form method="get" style="display:inline-flex;gap:10px;margin-left:20px;">
+            <input type="hidden" name="p" value="reservation">
+            <select name="classid" class="form-control">
+                <option value="">全部分类</option>
+                <?php foreach ($classes as $c): ?>
+                    <option value="<?= $c['id'] ?>" <?= $classid==$c['id']?'selected':'' ?>><?= h($c['title']) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit" class="btn btn-sm">筛选</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <table class="table">
+            <thead><tr><th width="60">ID</th><th>项目名称</th><th>分类</th><th width="120">价格</th><th width="100">排序</th><th width="80">状态</th><th width="140">操作</th></tr></thead>
+            <tbody>
+            <?php if (!$list): ?>
+                <tr><td colspan="7" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>
+            <?php else: foreach ($list as $r): ?>
+                <tr>
+                    <td><?= $r['id'] ?></td>
+                    <td><?= h($r['title']) ?></td>
+                    <td><?= h($r['class_title']) ?></td>
+                    <td>¥<?= number_format($r['price'], 2) ?></td>
+                    <td><?= $r['paiid'] ?></td>
+                    <td><?= $r['status']==1 ? '<span class="tag tag-success">启用</span>' : '<span class="tag tag-error">禁用</span>' ?></td>
+                    <td class="actions">
+                        <a href="admin.php?p=time&listid=<?= $r['id'] ?>">时间</a>
+                        <a href="admin.php?p=seat&listid=<?= $r['id'] ?>">座位</a>
+                        <a href="admin.php?p=reservation&act=edit&id=<?= $r['id'] ?>">编辑</a>
+                        <a href="admin.php?p=reservation&act=del&id=<?= $r['id'] ?>" data-confirm="确定要删除？">删除</a>
+                    </td>
+                </tr>
+            <?php endforeach; endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="../public/assets/admin.js"></script>
+</body>
+</html>

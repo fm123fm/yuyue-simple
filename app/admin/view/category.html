@@ -1,0 +1,132 @@
+<?php
+/**
+ * 预约分类管理
+ */
+$pageTitle = '预约分类';
+$p = $_GET['p'] ?? 'category';
+$act = $_GET['act'] ?? 'list';
+$id  = (int)($_GET['id'] ?? 0);
+
+if ($act === 'save') {
+    $title  = trim($_POST['title'] ?? '');
+    $paiid  = (int)($_POST['paiid'] ?? 0);
+    $status = (int)($_POST['status'] ?? 1);
+    
+    if (empty($title)) {
+        flash('error', '分类名称不能为空');
+        redirect('admin.php?p=category');
+    }
+    
+    if ($id > 0) {
+        execute("UPDATE general_yuyue_class SET title=?, paiid=?, status=? WHERE id=?", [$title, $paiid, $status, $id]);
+        writeLog("编辑分类：{$title}");
+    } else {
+        execute("INSERT INTO general_yuyue_class (title, paiid, status, addtime) VALUES (?, ?, ?, ?)", [$title, $paiid, $status, time()]);
+        writeLog("新增分类：{$title}");
+    }
+    flash('success', '保存成功');
+    redirect('admin.php?p=category');
+}
+
+if ($act === 'del') {
+    $row = fetch("SELECT * FROM general_yuyue_class WHERE id=?", [$id]);
+    if ($row) {
+        execute("DELETE FROM general_yuyue_class WHERE id=?", [$id]);
+        writeLog("删除分类：{$row['title']}");
+        flash('success', '已删除');
+    }
+    redirect('admin.php?p=category');
+}
+
+if ($act === 'edit') {
+    $row = fetch("SELECT * FROM general_yuyue_class WHERE id=?", [$id]);
+    if (!$row) { flash('error','分类不存在'); redirect('admin.php?p=category'); }
+    ?>
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head><meta charset="UTF-8"><title>编辑分类</title><link rel="stylesheet" href="../public/assets/admin.css"></head>
+    <body>
+    <?php include APP_PATH . 'admin/view/layout.html'; ?>
+    <div class="content">
+        <div class="page-header"><h2>编辑分类</h2></div>
+        <div class="card">
+            <form method="post" action="admin.php?p=category&act=save&id=<?= $id ?>">
+                <div class="form-group">
+                    <label class="form-label required">分类名称</label>
+                    <input type="text" name="title" class="form-control" value="<?= h($row['title']) ?>" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">排序</label>
+                        <input type="number" name="paiid" class="form-control" value="<?= $row['paiid'] ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">状态</label>
+                        <select name="status" class="form-control">
+                            <option value="1" <?= $row['status']==1?'selected':'' ?>>启用</option>
+                            <option value="0" <?= $row['status']==0?'selected':'' ?>>禁用</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">保存</button>
+                    <a href="admin.php?p=category" class="btn btn-default">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+$list = fetchAll("SELECT c.*, (SELECT COUNT(*) FROM general_yuyue_list WHERE classid=c.id) AS item_count
+                  FROM general_yuyue_class c ORDER BY c.paiid DESC, c.id DESC");
+$success = flash('success');
+$error = flash('error');
+?>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><title><?= $pageTitle ?></title>
+<link rel="stylesheet" href="../public/assets/admin.css">
+</head>
+<body>
+<?php include APP_PATH . 'admin/view/layout.html'; ?>
+<div class="content">
+    <div class="page-header">
+        <h2>📁 <?= $pageTitle ?></h2>
+    </div>
+    <?php if ($success): ?><div class="alert alert-success"><?= h($success) ?></div><?php endif; ?>
+    <?php if ($error): ?><div class="alert alert-error"><?= h($error) ?></div><?php endif; ?>
+
+    <div class="card">
+        <div class="card-header">
+            <a href="admin.php?p=category&act=edit&id=0" class="btn btn-primary">+ 新增分类</a>
+        </div>
+        <table class="table">
+            <thead><tr><th width="60">ID</th><th>分类名称</th><th width="100">排序</th><th width="100">项目数</th><th width="80">状态</th><th width="140">操作</th></tr></thead>
+            <tbody>
+            <?php if (!$list): ?>
+                <tr><td colspan="6" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>
+            <?php else: foreach ($list as $r): ?>
+                <tr>
+                    <td><?= $r['id'] ?></td>
+                    <td><?= h($r['title']) ?></td>
+                    <td><?= $r['paiid'] ?></td>
+                    <td><?= $r['item_count'] ?></td>
+                    <td><?= $r['status']==1 ? '<span class="tag tag-success">启用</span>' : '<span class="tag tag-error">禁用</span>' ?></td>
+                    <td class="actions">
+                        <a href="admin.php?p=category&act=edit&id=<?= $r['id'] ?>">编辑</a>
+                        <a href="admin.php?p=category&act=del&id=<?= $r['id'] ?>" data-confirm="确定要删除？">删除</a>
+                    </td>
+                </tr>
+            <?php endforeach; endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="../public/assets/admin.js"></script>
+</body>
+</html>

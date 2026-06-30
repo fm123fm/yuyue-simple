@@ -1,0 +1,65 @@
+<!-- 头部导航 -->
+<div class="layui-header">
+  <div class="layui-logo">
+    <span>预约管理系统</span>
+  </div>
+  <ul class="layui-nav layui-layout-left">
+    <li class="layui-nav-item layadmin-flexible" lay-unselect>
+      <a href="javascript:;" layadmin-event="flexible" title="侧边伸缩">
+        <i class="layui-icon layui-icon-shrink-right" id="LAY_app_flexible"></i>
+      </a>
+    </li>
+  </ul>
+  <ul class="layui-nav layui-layout-right" lay-filter="LAY_right_nav">
+    <li class="layui-nav-item">
+      <a href="javascript:;">
+        <cite><?= h($admin['name'] ?? $admin['username']) ?></cite>
+      </a>
+      <dl class="layui-nav-child">
+        <dd><a href="/admin.php?m=password">修改密码</a></dd>
+        <dd><a href="/login.php?act=logout">退出</a></dd>
+      </dl>
+    </li>
+  </ul>
+</div>
+
+<!-- 侧边栏 -->
+<div class="layui-side layui-side-menu">
+  <div class="layui-side-scroll">
+    <ul class="layui-nav layui-nav-tree" lay-filter="LAY-system-side-menu" lay-shrink="all">
+      <li class="layui-nav-item layui-nav-itemed">
+        <a href="javascript:;" lay-tips="主页">
+          <i class="layui-icon layui-icon-home"></i>
+          <cite>主页</cite>
+        </a>
+        <dl class="layui-nav-child">
+          <dd><a href="/admin.php">控制台</a></dd>
+        </dl>
+      </li>
+      <li class="layui-nav-item">
+        <a href="javascript:;" lay-tips="预约管理">
+          <i class="layui-icon layui-icon-date"></i>
+          <cite>预约管理</cite>
+        </a>
+        <dl class="layui-nav-child">
+          <dd><a href="/admin.php?m=time">预约时间</a></dd>
+          <dd><a href="/admin.php?m=order">预约订单</a></dd>
+        </dl>
+      </li>
+      <li class="layui-nav-item">
+        <a href="javascript:;" lay-tips="用户管理">
+          <i class="layui-icon layui-icon-user"></i>
+          <cite>用户管理</cite>
+        </a>
+        <dl class="layui-nav-child">
+          <dd><a href="/admin.php?m=user">用户列表</a></dd>
+        </dl>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- 底部 -->
+<div class="layui-footer">
+  <p>预约管理系统 v1.0.0</p>
+</div>

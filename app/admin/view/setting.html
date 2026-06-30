@@ -1,0 +1,158 @@
+<?php
+/**
+ * 系统设置
+ */
+$pageTitle = '系统设置';
+$p = $_GET['p'] ?? 'setting';
+$tab = $_GET['tab'] ?? 'site';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!empty($_POST['old_password'])) {
+        $admin = currentAdmin();
+        $row = fetch("SELECT * FROM general_admin WHERE id=?", [$admin['id']]);
+        $newPwd = $_POST['new_password'] ?? '';
+        $cfPwd  = $_POST['cf_password'] ?? '';
+        if (md5($_POST['old_password']) !== $row['password']) {
+            flash('error', '原密码不正确');
+        } elseif (strlen($newPwd) < 6) {
+            flash('error', '新密码至少 6 位');
+        } elseif ($newPwd !== $cfPwd) {
+            flash('error', '两次输入的新密码不一致');
+        } else {
+            execute("UPDATE general_admin SET password=? WHERE id=?", [md5($newPwd), $admin['id']]);
+            writeLog('管理员修改密码');
+            flash('success', '密码修改成功');
+        }
+        redirect('admin.php?p=setting&tab=password');
+    }
+
+    foreach ([
+        'site'   => ['app_name','app_logo','app_phone','app_address'],
+        'wx'     => ['wx_appid','wx_secret'],
+        'sms'    => ['sms_key'],
+        'map'    => ['map_key'],
+        'remind' => ['remind_msg'],
+    ] as $group => $keys) {
+        foreach ($keys as $k) {
+            if (isset($_POST[$k])) {
+                setSetting($k, trim($_POST[$k]));
+            }
+        }
+    }
+    writeLog('更新系统设置');
+    flash('success', '设置已保存');
+    redirect('admin.php?p=setting&tab=' . $tab);
+}
+
+$settings = loadSettings();
+$success = flash('success');
+$error = flash('error');
+?>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title><?= $pageTitle ?></title>
+<link rel="stylesheet" href="../public/assets/admin.css">
+<style>
+.tabs { display: flex; border-bottom: 2px solid #f0f0f0; margin-bottom: 20px; }
+.tabs a { padding: 10px 20px; color: #555; border-bottom: 2px solid transparent; margin-bottom: -2px; text-decoration:none; }
+.tabs a:hover { color: #1e88e5; }
+.tabs a.active { color: #1e88e5; border-bottom-color: #1e88e5; font-weight: 500; }
+</style>
+</head>
+<body>
+<?php include APP_PATH . 'admin/view/layout.html'; ?>
+<div class="content">
+    <div class="page-header"><h2>⚙️ <?= $pageTitle ?></h2></div>
+    <?php if ($success): ?><div class="alert alert-success"><?= h($success) ?></div><?php endif; ?>
+    <?php if ($error): ?><div class="alert alert-error"><?= h($error) ?></div><?php endif; ?>
+
+    <div class="tabs">
+        <a href="admin.php?p=setting&tab=site"     class="<?= $tab=='site'?'active':'' ?>">站点设置</a>
+        <a href="admin.php?p=setting&tab=wx"       class="<?= $tab=='wx'?'active':'' ?>">微信设置</a>
+        <a href="admin.php?p=setting&tab=sms"      class="<?= $tab=='sms'?'active':'' ?>">短信设置</a>
+        <a href="admin.php?p=setting&tab=map"      class="<?= $tab=='map'?'active':'' ?>">地图设置</a>
+        <a href="admin.php?p=setting&tab=remind"   class="<?= $tab=='remind'?'active':'' ?>">通知模板</a>
+        <a href="admin.php?p=setting&tab=password" class="<?= $tab=='password'?'active':'' ?>">修改密码</a>
+    </div>
+
+    <form method="post">
+        <?php if ($tab == 'site'): ?>
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">站点名称</label>
+                    <input type="text" name="app_name" class="form-control" value="<?= h($settings['app_name'] ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">站点 Logo URL</label>
+                    <input type="text" name="app_logo" class="form-control" value="<?= h($settings['app_logo'] ?? '') ?>">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">客服电话</label>
+                        <input type="text" name="app_phone" class="form-control" value="<?= h($settings['app_phone'] ?? '') ?>">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">公司地址</label>
+                        <input type="text" name="app_address" class="form-control" value="<?= h($settings['app_address'] ?? '') ?>">
+                    </div>
+                </div>
+            </div>
+        <?php elseif ($tab == 'wx'): ?>
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">AppID</label>
+                    <input type="text" name="wx_appid" class="form-control" value="<?= h($settings['wx_appid'] ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">AppSecret</label>
+                    <input type="text" name="wx_secret" class="form-control" value="<?= h($settings['wx_secret'] ?? '') ?>">
+                </div>
+            </div>
+        <?php elseif ($tab == 'sms'): ?>
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">AccessKey / API Key</label>
+                    <input type="text" name="sms_key" class="form-control" value="<?= h($settings['sms_key'] ?? '') ?>">
+                </div>
+            </div>
+        <?php elseif ($tab == 'map'): ?>
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">地图 Key</label>
+                    <input type="text" name="map_key" class="form-control" value="<?= h($settings['map_key'] ?? '') ?>">
+                </div>
+            </div>
+        <?php elseif ($tab == 'remind'): ?>
+            <div class="card">
+                <div class="form-group">
+                    <label class="form-label">通知内容</label>
+                    <textarea name="remind_msg" class="form-control" rows="4"><?= h($settings['remind_msg'] ?? '') ?></textarea>
+                </div>
+            </div>
+        <?php elseif ($tab == 'password'): ?>
+            <div class="card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required">原密码</label>
+                        <input type="password" name="old_password" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">新密码</label>
+                        <input type="password" name="new_password" class="form-control" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">确认新密码</label>
+                        <input type="password" name="cf_password" class="form-control" required minlength="6">
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+
+        <div class="form-actions">
+            <button type="submit" class="btn"><?= $tab == 'password' ? '修 改' : '保 存' ?></button>
+        </div>
+    </form>
+</div>
+<script src="../public/assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><?= $row ? '编辑时间' : '添加时间' ?> - 预约管理系统</title>
+  <link rel="stylesheet" href="/admin/layuiadmin/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/admin/layuiadmin/style/admin.css" media="all">
+</head>
+<body class="layui-layout-body">
+
+<div class="layui-layout layui-layout-admin">
+  <?php include APP_PATH . 'admin/view/header.html'; ?>
+  
+  <div class="layui-body">
+    <div class="layui-card layadmin-header">
+      <div class="layui-breadcrumb">
+        <a href="/admin.php">主页</a>
+        <a href="/admin.php?m=time">预约时间</a>
+        <a><cite><?= $row ? '编辑时间' : '添加时间' ?></cite></a>
+      </div>
+    </div>
+    
+    <div class="layui-fluid">
+      <div class="layui-card">
+        <div class="layui-card-header"><?= $row ? '编辑时间' : '添加时间' ?></div>
+        <div class="layui-card-body">
+          <form class="layui-form" action="/save.php" method="post">
+            <input type="hidden" name="m" value="time">
+            <input type="hidden" name="act" value="<?= $row ? 'edit' : 'add' ?>">
+            <input type="hidden" name="id" value="<?= $row['id'] ?? 0 ?>">
+            
+            <div class="layui-form-item">
+              <label class="layui-form-label">开始时间</label>
+              <div class="layui-input-inline">
+                <input type="text" name="data[p_val]" value="<?= $row['p_val'] ?? '' ?>" class="layui-input" placeholder="如：09:00">
+              </div>
+              <label class="layui-form-label">结束时间</label>
+              <div class="layui-input-inline">
+                <input type="text" name="data[t_val]" value="<?= $row['t_val'] ?? '' ?>" class="layui-input" placeholder="如：10:00">
+              </div>
+            </div>
+            <div class="layui-form-item">
+              <label class="layui-form-label">可预约数</label>
+              <div class="layui-input-block">
+                <input type="number" name="data[number]" value="<?= $row['number'] ?? 10 ?>" class="layui-input">
+              </div>
+            </div>
+            <?php if ($row): ?>
+            <div class="layui-form-item">
+              <label class="layui-form-label">剩余可预约</label>
+              <div class="layui-input-block">
+                <input type="number" value="<?= $row['remaining'] ?? 0 ?>" class="layui-input" readonly>
+              </div>
+            </div>
+            <?php endif; ?>
+            <div class="layui-form-item">
+              <label class="layui-form-label">状态</label>
+              <div class="layui-input-block">
+                <input type="radio" name="data[status]" value="1" title="启用" <?= ($row['status'] ?? 1) == 1 ? 'checked' : '' ?>>
+                <input type="radio" name="data[status]" value="0" title="禁用" <?= ($row['status'] ?? 1) == 0 ? 'checked' : '' ?>>
+              </div>
+            </div>
+            <div class="layui-form-item">
+              <div class="layui-input-block">
+                <button class="layui-btn" type="submit">保存</button>
+                <a class="layui-btn layui-btn-primary" href="/admin.php?m=time">返回</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/layuiadmin/layui/layui.js"></script>
+<script>
+layui.config({ base: '/admin/layuiadmin/' }).extend({ index: 'lib/index' }).use(['index', 'form'], function(){
+  layui.form.render();
+});
+</script>
+</body>
+</html>

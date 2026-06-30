@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>后台管理 - 预约管理系统</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <link rel="stylesheet" href="/admin/layuiadmin/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/admin/layuiadmin/style/admin.css" media="all">
+</head>
+<body class="layui-layout-body">
+
+<div id="LAY_app" class="layui-layout layui-layout-admin">
+  <!-- 头部 -->
+  <div class="layui-header">
+    <div class="layui-logo">
+      <span>预约管理系统</span>
+    </div>
+    <ul class="layui-nav layui-layout-left">
+      <li class="layui-nav-item layadmin-flexible" lay-unselect>
+        <a href="javascript:;" layadmin-event="flexible" title="侧边伸缩">
+          <i class="layui-icon layui-icon-shrink-right" id="LAY_app_flexible"></i>
+        </a>
+      </li>
+    </ul>
+    <ul class="layui-nav layui-layout-right" lay-filter="LAY_right_nav">
+      <li class="layui-nav-item">
+        <a href="javascript:;">
+          <cite><?= h($admin['name'] ?? $admin['username']) ?></cite>
+        </a>
+        <dl class="layui-nav-child">
+          <dd><a href="/login.php?act=logout">退出</a></dd>
+        </dl>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 侧边栏 -->
+  <div class="layui-side layui-side-menu">
+    <div class="layui-side-scroll">
+      <ul class="layui-nav layui-nav-tree" lay-filter="LAY-system-side-menu" lay-shrink="all">
+        <li class="layui-nav-item layui-nav-itemed">
+          <a href="javascript:;" lay-tips="主页" lay-direction="2">
+            <i class="layui-icon layui-icon-home"></i>
+            <cite>主页</cite>
+          </a>
+          <dl class="layui-nav-child">
+            <dd><a href="/admin.php">控制台</a></dd>
+          </dl>
+        </li>
+        <li class="layui-nav-item">
+          <a href="javascript:;" lay-tips="预约管理" lay-direction="2">
+            <i class="layui-icon layui-icon-date"></i>
+            <cite>预约管理</cite>
+          </a>
+          <dl class="layui-nav-child">
+            <dd><a href="/admin.php?m=time">预约时间</a></dd>
+            <dd><a href="/admin.php?m=order">预约订单</a></dd>
+          </dl>
+        </li>
+        <li class="layui-nav-item">
+          <a href="javascript:;" lay-tips="用户管理" lay-direction="2">
+            <i class="layui-icon layui-icon-user"></i>
+            <cite>用户管理</cite>
+          </a>
+          <dl class="layui-nav-child">
+            <dd><a href="/admin.php?m=user">用户列表</a></dd>
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 主体内容 -->
+  <div class="layui-body" id="LAY_app_body">
+    <div class="layadmin-tabsbody-item layui-show">
+      <div class="layui-card layadmin-header">
+        <div class="layui-breadcrumb" lay-filter="breadcrumb">
+          <a lay-href="">主页</a>
+          <a><cite>控制台</cite></a>
+        </div>
+      </div>
+      
+      <div class="layui-fluid">
+        <div class="layui-row layui-col-space15">
+          <!-- 统计卡片 -->
+          <div class="layui-col-sm6 layui-col-md3">
+            <div class="layui-card">
+              <div class="layui-card-header">
+                今日预约
+                <span class="layui-badge layui-bg-blue layuiadmin-badge">日</span>
+              </div>
+              <div class="layui-card-body layuiadmin-card-list">
+                <p class="layuiadmin-big-font"><?= $stats['today_order'] ?></p>
+                <p>总计预约 <span class="layuiadmin-span-color"><?= $stats['total_order'] ?></span></p>
+              </div>
+            </div>
+          </div>
+          <div class="layui-col-sm6 layui-col-md3">
+            <div class="layui-card">
+              <div class="layui-card-header">
+                今日注册用户
+                <span class="layui-badge layui-bg-green layuiadmin-badge">日</span>
+              </div>
+              <div class="layui-card-body layuiadmin-card-list">
+                <p class="layuiadmin-big-font"><?= $stats['today_user'] ?></p>
+                <p>总计用户 <span class="layuiadmin-span-color"><?= $stats['total_user'] ?></span></p>
+              </div>
+            </div>
+          </div>
+          <div class="layui-col-sm6 layui-col-md3">
+            <div class="layui-card">
+              <div class="layui-card-header">
+                待核销订单
+                <span class="layui-badge layui-bg-orange layuiadmin-badge">待</span>
+              </div>
+              <div class="layui-card-body layuiadmin-card-list">
+                <p class="layuiadmin-big-font"><?= $stats['pending_order'] ?></p>
+                <p>已完成 <span class="layuiadmin-span-color"><?= $stats['complete_order'] ?></span></p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 快捷操作 -->
+          <div class="layui-col-sm12">
+            <div class="layui-card">
+              <div class="layui-card-header">快捷操作</div>
+              <div class="layui-card-body">
+                <div class="layui-row layui-col-space10">
+                  <ul class="layui-row layui-col-space10 layadmin-shortcut-list">
+                    <li class="layui-col-sm4 layui-col-xs6">
+                      <a href="/admin.php?m=time">
+                        <i class="layui-icon layui-icon-date"></i>
+                        <cite>时间管理</cite>
+                      </a>
+                    </li>
+                    <li class="layui-col-sm4 layui-col-xs6">
+                      <a href="/admin.php?m=order">
+                        <i class="layui-icon layui-icon-list"></i>
+                        <cite>订单管理</cite>
+                      </a>
+                    </li>
+                    <li class="layui-col-sm4 layui-col-xs6">
+                      <a href="/admin.php?m=user">
+                        <i class="layui-icon layui-icon-user"></i>
+                        <cite>用户管理</cite>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="layui-footer">
+    <p>预约管理系统 v1.0.0</p>
+  </div>
+</div>
+
+<script src="/admin/layuiadmin/layui/layui.js"></script>
+<script>
+layui.config({
+  base: '/admin/layuiadmin/'
+}).extend({
+  index: 'lib/index'
+}).use(['index']);
+</script>
+</body>
+</html>

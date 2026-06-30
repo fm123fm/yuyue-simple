@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>预约时间管理 - 预约管理系统</title>
+  <link rel="stylesheet" href="/admin/layuiadmin/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/admin/layuiadmin/style/admin.css" media="all">
+</head>
+<body class="layui-layout-body">
+
+<div class="layui-layout layui-layout-admin">
+  <?php include APP_PATH . 'admin/view/header.html'; ?>
+  
+  <div class="layui-body">
+    <div class="layui-card layadmin-header">
+      <div class="layui-breadcrumb">
+        <a href="/admin.php">主页</a>
+        <a><cite>预约时间管理</cite></a>
+      </div>
+    </div>
+    
+    <div class="layui-fluid">
+      <div class="layui-card">
+        <div class="layui-card-header">
+          <div class="layui-btn-group">
+            <a class="layui-btn layui-btn-sm" href="/admin.php?m=time&act=add&date=<?= urlencode($selectedDate) ?>">
+              <i class="layui-icon layui-icon-addition"></i> 新增时间段
+            </a>
+          </div>
+        </div>
+        <div class="layui-card-body">
+          <div class="layui-form-item" style="margin-bottom:20px;">
+            <label class="layui-form-label">选择日期</label>
+            <div class="layui-input-inline">
+              <select name="date" lay-filter="dateSelect" class="layui-select" onchange="window.location.href='/admin.php?m=time&date='+encodeURIComponent(this.value)+'&t='+new Date().getTime()">
+                <?php foreach ($dates as $d): ?>
+                <option value="<?= $d['date'] ?>" <?= $selectedDate == $d['date'] ? 'selected' : '' ?>><?= $d['label'] ?> (<?= $d['date'] ?>)</option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <div class="layui-form-mid layui-word-aux">当前选择: <span style="color:#1890ff;font-weight:bold;"><?= $selectedDate ?></span></div>
+          </div>
+          
+          <table class="layui-table" lay-skin="line">
+            <thead>
+              <tr>
+                <th>开始时间</th>
+                <th>结束时间</th>
+                <th>可预约数</th>
+                <th>剩余可预约</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($list)): ?>
+              <tr><td colspan="6" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>
+              <?php else: foreach ($list as $row): ?>
+              <tr>
+                <td><?= $row['start_time'] ?></td>
+                <td><?= $row['end_time'] ?></td>
+                <td><?= $row['number'] ?></td>
+                <td>
+                  <?php if (isset($row['remaining_real']) && $row['remaining_real'] <= 0): ?>
+                  <span style="color:#ff4d4f;font-weight:bold;">已满</span>
+                  <?php elseif (isset($row['remaining_real'])): ?>
+                  <?= $row['remaining_real'] ?>
+                  <?php else: ?>
+                  <span style="color:#999;">未计算</span>
+                  <?php endif; ?>
+                </td>
+                <td>
+                  <?php if ($row['status'] == 1): ?>
+                  <span class="layui-badge layui-bg-green">启用</span>
+                  <?php else: ?>
+                  <span class="layui-badge layui-bg-gray">禁用</span>
+                  <?php endif; ?>
+                </td>
+                <td>
+                  <a class="layui-btn layui-btn-xs" href="/admin.php?m=time&act=edit&id=<?= $row['id'] ?>">编辑</a>
+                  <a class="layui-btn layui-btn-danger layui-btn-xs" href="/admin.php?m=time&act=delete&id=<?= $row['id'] ?>&date=<?= urlencode($selectedDate) ?>" onclick="return confirm('确定删除？')">删除</a>
+                </td>
+              </tr>
+              <?php endforeach; endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/layuiadmin/layui/layui.js"></script>
+<script>
+layui.config({ base: '/admin/layuiadmin/' }).extend({ index: 'lib/index' }).use(['index', 'form'], function(){
+  layui.form.render();
+});
+</script>
+</body>
+</html>

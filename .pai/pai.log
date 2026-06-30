@@ -1,0 +1,115 @@
+[23:29:08.874] Server listening on port 56530, PID 32468
+[23:29:08.990] readProjectFiles, Found 606 files to read.
+[23:29:09.454] Starting PAI Cloud Dev...
+[23:29:10.675] [PAI SDK] createCloudSession response: {
+  "code": 0,
+  "msg": "success",
+  "sandboxId": "vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox",
+  "endpoint": "https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com"
+}
+[23:29:10.897] [PAI SDK] cloudServer.start called, appId: pai-preview-trae-26a53e1c
+[23:29:14.519] [PAI SDK] Received event: log {"content":"\n> taro_template@1.0.0 dev:h5\n> npm run build:h5 -- --watch\n\n","timestamp":1782228554400}
+[23:29:14.696] [PAI SDK] Received event: log {"content":"\n> taro_template@1.0.0 build:h5\n> taro build --type h5 --watch\n\n","timestamp":1782228554561}
+[23:29:15.124] [PAI SDK] Received event: log {"content":"👽 Taro v4.1.9\n\n","timestamp":1782228554976}
+[23:29:16.518] [PAI SDK] Received event: log {"content":"Tips:\n1. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。\n\n\n","timestamp":1782228556401}
+[23:29:17.812] [PAI SDK] Received event: log {"content":"- 即将开始启动编译，请稍等~\n","timestamp":1782228557693}
+[23:29:25.229] [Preview Server] Frontend connected, clients size = 1
+[23:29:35.318] [PAI SDK] Received event: log {"content":"🙅   编译失败. 6/23/2026, 11:29:35 PM\n\n","timestamp":1782228575206}
+[23:29:35.322] [PAI SDK] cloudServer.start response: {
+  "status": "running",
+  "msg": "Cloud Server started successfully.",
+  "hash": "pai-preview-trae-26a53e1c"
+}
+[23:29:35.447] [PAI SDK] Received event: compile_error [{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228575330}]
+[23:29:49.186] [Preview Server] Frontend disconnected, clients size = 1
+[23:29:49.303] [Preview Server] Frontend connected, clients size = 1
+[23:29:49.303] Sending cached status to new connection, lastStatusMessage = {"event":"status_change","message":{"url":"https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox&hash=pai-preview-trae-26a53e1c","schema":"aipa://preview?type=pai&aipa_id=pai-preview-trae-26a53e1c&uuid=61a54df6-3839-4d1c-8800-971d5b453270","status":"running","msg":"Cloud Server started successfully.","framework":"taro"}}
+[23:29:49.304] Sending cached status to new connection, lastErrorMessage = {"event":"compile_error","message":[{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228575330}]}
+[23:29:52.758] [AuthCredentials] read failed: ENOENT: no such file or directory, open 'D:\phpstudy_pro\WWW\yuyue-simple\.auth\auth.json'
+[23:30:05.264] [AuthCredentials] read failed: ENOENT: no such file or directory, open 'D:\phpstudy_pro\WWW\yuyue-simple\.auth\auth.json'
+[23:31:07.714] File change detected. Updating...
+[23:31:07.759] readProjectFiles, Found 607 files to read.
+[23:31:07.990] Files read. Count: 607
+[23:31:07.990] Calling pai.updateCloudDev...
+[23:31:07.992] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-26a53e1c
+[23:31:11.811] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228671702}
+[23:31:11.811] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228671702}
+[23:31:11.811] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox&hash=pai-preview-trae-26a53e1c
+[23:31:11.812] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-26a53e1c"
+}
+[23:31:11.812] Update success (pai.updateCloudDev returned)
+[23:31:11.870] [PAI SDK] Received event: log {"content":"<i> [webpack-dev-middleware] wait until bundle finished: /\n","timestamp":1782228671762}
+[23:31:13.470] [PAI SDK] Received event: log {"content":"🙅   编译失败. 6/23/2026, 11:31:13 PM\n\n","timestamp":1782228673361}
+[23:31:13.492] [PAI SDK] Received event: compile_error [{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228673382}]
+[23:31:49.268] File change detected. Updating...
+[23:31:49.318] readProjectFiles, Found 611 files to read.
+[23:31:49.447] Files read. Count: 611
+[23:31:49.447] Calling pai.updateCloudDev...
+[23:31:49.447] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-26a53e1c
+[23:31:52.881] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228712772}
+[23:31:52.881] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228712772}
+[23:31:52.882] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox&hash=pai-preview-trae-26a53e1c
+[23:31:52.882] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-26a53e1c"
+}
+[23:31:52.882] Update success (pai.updateCloudDev returned)
+[23:31:52.942] [PAI SDK] Received event: log {"content":"<i> [webpack-dev-middleware] wait until bundle finished: /\n","timestamp":1782228712832}
+[23:31:54.221] [PAI SDK] Received event: log {"content":"🙅   编译失败. 6/23/2026, 11:31:54 PM\n\n","timestamp":1782228714111}
+[23:31:54.248] [PAI SDK] Received event: compile_error [{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228714136}]
+[23:32:44.875] File change detected. Updating...
+[23:32:44.921] readProjectFiles, Found 613 files to read.
+[23:32:45.047] Files read. Count: 613
+[23:32:45.047] Calling pai.updateCloudDev...
+[23:32:45.048] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-26a53e1c
+[23:32:48.017] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228767909}
+[23:32:48.017] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228767909}
+[23:32:48.017] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox&hash=pai-preview-trae-26a53e1c
+[23:32:48.017] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-26a53e1c"
+}
+[23:32:48.018] Update success (pai.updateCloudDev returned)
+[23:32:48.076] [PAI SDK] Received event: log {"content":"<i> [webpack-dev-middleware] wait until bundle finished: /\n","timestamp":1782228767968}
+[23:32:49.613] [PAI SDK] Received event: log {"content":"🙅   编译失败. 6/23/2026, 11:32:49 PM\n\n","timestamp":1782228769504}
+[23:32:49.652] [PAI SDK] Received event: compile_error [{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228769535}]
+[23:33:01.978] File change detected. Updating...
+[23:33:02.012] readProjectFiles, Found 614 files to read.
+[23:33:02.140] Files read. Count: 614
+[23:33:02.141] Calling pai.updateCloudDev...
+[23:33:02.141] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-26a53e1c
+[23:33:07.758] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228787626}
+[23:33:07.758] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228787626}
+[23:33:07.758] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox&hash=pai-preview-trae-26a53e1c
+[23:33:07.759] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-26a53e1c"
+}
+[23:33:07.759] Update success (pai.updateCloudDev returned)
+[23:33:07.824] [PAI SDK] Received event: log {"content":"<i> [webpack-dev-middleware] wait until bundle finished: /\n","timestamp":1782228787713}
+[23:33:08.797] [PAI SDK] Received event: log {"content":"🙅   编译失败. 6/23/2026, 11:33:08 PM\n\n","timestamp":1782228788689}
+[23:33:08.806] [PAI SDK] Received event: compile_error [{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228788698}]
+[23:33:26.030] File change detected. Updating...
+[23:33:26.070] readProjectFiles, Found 616 files to read.
+[23:33:26.233] Files read. Count: 616
+[23:33:26.234] Calling pai.updateCloudDev...
+[23:33:26.234] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-26a53e1c
+[23:33:31.479] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228811370}
+[23:33:31.479] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-26a53e1c.aipa-cloud.bytedance.net?type=pai","timestamp":1782228811370}
+[23:33:31.480] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8tach82032lkmpuddb0-sandbox&hash=pai-preview-trae-26a53e1c
+[23:33:31.480] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-26a53e1c"
+}
+[23:33:31.480] Update success (pai.updateCloudDev returned)
+[23:33:31.539] [PAI SDK] Received event: log {"content":"<i> [webpack-dev-middleware] wait until bundle finished: /\n","timestamp":1782228811431}
+[23:33:32.821] [PAI SDK] Received event: log {"content":"🙅   编译失败. 6/23/2026, 11:33:32 PM\n\n","timestamp":1782228812715}
+[23:33:32.849] [PAI SDK] Received event: compile_error [{"filename":"","lineNumber":0,"description":"ERROR in ./src/app.ts\nModule build failed (from ../../../var/cache/aipa-dev-server/prewarm/taro/a1bbf427d8f435dfb115d5256b2475a3/node_modules/.pnpm/babel-loader@8.2.1_@babel+core@7.29.0_webpack@5.78.0_@swc+core@1.3.96_postcss@8.5.14_/node_modules/babel-loader/lib/index.js):\nSyntaxError: /src/app.ts: Unterminated regular expression. (7:35)\n\n   5 |\n   6 | function App({ children }: PropsWithChildren<any>) {\n>  7 |   return <AuthProvider>{children}</AuthProvider>;\n     |                                    ^\n   8 | }\n   9 |\n  10 | export default App;","timestamp":1782228812740}]
+[23:37:38.950] [Preview Server] Frontend disconnected, clients size = 1

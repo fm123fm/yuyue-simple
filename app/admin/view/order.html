@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>预约订单 - 预约管理系统</title>
+  <link rel="stylesheet" href="/admin/layuiadmin/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/admin/layuiadmin/style/admin.css" media="all">
+</head>
+<body class="layui-layout-body">
+
+<div class="layui-layout layui-layout-admin">
+  <?php include APP_PATH . 'admin/view/header.html'; ?>
+  
+  <div class="layui-body">
+    <div class="layui-card layadmin-header">
+      <div class="layui-breadcrumb">
+        <a href="/admin.php">主页</a>
+        <a><cite>预约订单</cite></a>
+      </div>
+    </div>
+    
+    <div class="layui-fluid">
+      <div class="layui-card">
+        <div class="layui-card-header">预约订单列表</div>
+        <div class="layui-card-body">
+          <table class="layui-table" lay-skin="line">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>订单号</th>
+                <th>用户昵称</th>
+                <th>联系人</th>
+                <th>手机号</th>
+                <th>预约日期</th>
+                <th>预约时间</th>
+                <th>状态</th>
+                <th>下单时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach ($list as $row): ?>
+              <tr>
+                <td><?= $row['id'] ?></td>
+                <td><?= h($row['pay_order']) ?></td>
+                <td><?= h($row['user_name'] ?? '-') ?></td>
+                <td><?= h($row['name'] ?? '-') ?></td>
+                <td><?= h($row['phone'] ?? '-') ?></td>
+                <td><?= h($row['y_data'] ?? '-') ?></td>
+                <td><?= h($row['y_time'] ?? '-') ?></td>
+                <td>
+                  <?php if ($row['status'] == 0): ?>
+                    <span class="layui-badge layui-bg-orange">预约中</span>
+                  <?php elseif ($row['status'] == 1): ?>
+                    <span class="layui-badge layui-bg-blue">预约成功</span>
+                  <?php elseif ($row['status'] == 2): ?>
+                    <span class="layui-badge layui-bg-green">已完成</span>
+                  <?php elseif ($row['status'] == 3): ?>
+                    <span class="layui-badge layui-bg-red">已取消</span>
+                  <?php else: ?>
+                    <span class="layui-badge">未知</span>
+                  <?php endif; ?>
+                </td>
+                <td><?= $row['addtime'] ?></td>
+                <td>
+                  <div class="layui-btn-group">
+                  <?php if ($row['status'] == 0): ?>
+                    <a class="layui-btn layui-btn-xs layui-btn-blue" href="/admin.php?m=order&act=confirm&id=<?= $row['id'] ?>">确认</a>
+                    <a class="layui-btn layui-btn-xs layui-btn-danger" href="/admin.php?m=order&act=cancel&id=<?= $row['id'] ?>">取消</a>
+                  <?php elseif ($row['status'] == 1): ?>
+                    <a class="layui-btn layui-btn-xs layui-btn-green" href="/admin.php?m=order&act=complete&id=<?= $row['id'] ?>">完成</a>
+                    <a class="layui-btn layui-btn-xs layui-btn-danger" href="/admin.php?m=order&act=cancel&id=<?= $row['id'] ?>">取消</a>
+                  <?php elseif ($row['status'] == 2): ?>
+                    <span class="layui-btn layui-btn-xs layui-btn-green"><i class="layui-icon layui-icon-ok"></i> 已完成</span>
+                  <?php elseif ($row['status'] == 3): ?>
+                    <span class="layui-btn layui-btn-xs layui-btn-primary"><i class="layui-icon layui-icon-close"></i> 已取消</span>
+                  <?php endif; ?>
+                    <a class="layui-btn layui-btn-xs layui-btn-danger" href="/admin.php?m=order&act=delete&id=<?= $row['id'] ?>" onclick="return confirm('确定删除？')">删除</a>
+                  </div>
+                </td>
+              </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/layuiadmin/layui/layui.js"></script>
+<script>
+layui.config({ base: '/admin/layuiadmin/' }).extend({ index: 'lib/index' }).use(['index']);
+</script>
+</body>
+</html>

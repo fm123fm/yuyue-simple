@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><?= $row ? '编辑时间段' : '添加时间段' ?> - 预约管理系统</title>
+  <link rel="stylesheet" href="/admin/layuiadmin/layui/css/layui.css" media="all">
+  <link rel="stylesheet" href="/admin/layuiadmin/style/admin.css" media="all">
+</head>
+<body class="layui-layout-body">
+
+<div class="layui-layout layui-layout-admin">
+  <?php include APP_PATH . 'admin/view/header.html'; ?>
+  
+  <div class="layui-body">
+    <div class="layui-card layadmin-header">
+      <div class="layui-breadcrumb">
+        <a href="/admin.php">主页</a>
+        <a href="/admin.php?m=time">预约时间管理</a>
+        <a><cite><?= $row ? '编辑时间段' : '添加时间段' ?></cite></a>
+      </div>
+    </div>
+    
+    <div class="layui-fluid">
+      <div class="layui-card">
+        <div class="layui-card-header"><?= $row ? '编辑时间段' : '添加时间段' ?></div>
+        <div class="layui-card-body">
+          <form class="layui-form" action="/save.php" method="post">
+            <input type="hidden" name="m" value="time">
+            <input type="hidden" name="act" value="<?= $row ? 'edit' : 'add' ?>">
+            <input type="hidden" name="id" value="<?= $row['id'] ?? 0 ?>">
+            <?php if ($row): ?>
+            <input type="hidden" name="data[date]" value="<?= $row['date'] ?? '' ?>">
+            <?php endif; ?>
+            
+            <div class="layui-form-item">
+              <label class="layui-form-label">日期</label>
+              <div class="layui-input-block">
+                <?php if ($row): ?>
+                <input type="text" value="<?= $row['date'] ?? '' ?>" class="layui-input" readonly>
+                <?php else: ?>
+                <select name="data[date]">
+                  <option value="<?= date('Y-m-d') ?>" <?= $selectedDate == date('Y-m-d') ? 'selected' : '' ?>>今天 (<?= date('Y-m-d') ?>)</option>
+                  <option value="<?= date('Y-m-d', strtotime('+1 day')) ?>" <?= $selectedDate == date('Y-m-d', strtotime('+1 day')) ? 'selected' : '' ?>>明天 (<?= date('Y-m-d', strtotime('+1 day')) ?>)</option>
+                  <option value="<?= date('Y-m-d', strtotime('+2 day')) ?>" <?= $selectedDate == date('Y-m-d', strtotime('+2 day')) ? 'selected' : '' ?>>后天 (<?= date('Y-m-d', strtotime('+2 day')) ?>)</option>
+                </select>
+                <?php endif; ?>
+              </div>
+            </div>
+            
+            <div class="layui-form-item">
+              <label class="layui-form-label">开始时间</label>
+              <div class="layui-input-inline">
+                <select name="data[start_time]" lay-filter="startTime">
+                  <option value="">请选择</option>
+                  <?php for ($h = 8; $h <= 21; $h++): ?>
+                  <option value="<?= sprintf('%02d', $h) ?>:00" <?= ($row['start_time'] ?? '') == sprintf('%02d', $h) . ':00' ? 'selected' : '' ?>><?= sprintf('%02d', $h) ?>:00</option>
+                  <option value="<?= sprintf('%02d', $h) ?>:30" <?= ($row['start_time'] ?? '') == sprintf('%02d', $h) . ':30' ? 'selected' : '' ?>><?= sprintf('%02d', $h) ?>:30</option>
+                  <?php endfor; ?>
+                </select>
+              </div>
+              <label class="layui-form-label">结束时间</label>
+              <div class="layui-input-inline">
+                <select name="data[end_time]" lay-filter="endTime">
+                  <option value="">请选择</option>
+                  <?php for ($h = 8; $h <= 22; $h++): ?>
+                  <option value="<?= sprintf('%02d', $h) ?>:00" <?= ($row['end_time'] ?? '') == sprintf('%02d', $h) . ':00' ? 'selected' : '' ?>><?= sprintf('%02d', $h) ?>:00</option>
+                  <option value="<?= sprintf('%02d', $h) ?>:30" <?= ($row['end_time'] ?? '') == sprintf('%02d', $h) . ':30' ? 'selected' : '' ?>><?= sprintf('%02d', $h) ?>:30</option>
+                  <?php endfor; ?>
+                </select>
+              </div>
+            </div>
+            
+            <div class="layui-form-item">
+              <label class="layui-form-label">可预约数</label>
+              <div class="layui-input-block">
+                <input type="number" name="data[number]" value="<?= $row['number'] ?? 10 ?>" class="layui-input" placeholder="请输入可预约人数">
+              </div>
+            </div>
+            
+            <?php if ($row): ?>
+            <div class="layui-form-item">
+              <label class="layui-form-label">剩余可预约</label>
+              <div class="layui-input-block">
+                <input type="number" value="<?= $row['remaining'] ?? 0 ?>" class="layui-input" readonly>
+                <div class="layui-form-mid layui-word-aux">编辑时仅用于参考，实际值通过订单实时计算</div>
+              </div>
+            </div>
+            <?php endif; ?>
+            
+            <div class="layui-form-item">
+              <label class="layui-form-label">状态</label>
+              <div class="layui-input-block">
+                <input type="radio" name="data[status]" value="1" title="启用" <?= ($row['status'] ?? 1) == 1 ? 'checked' : '' ?>>
+                <input type="radio" name="data[status]" value="0" title="禁用" <?= ($row['status'] ?? 1) == 0 ? 'checked' : '' ?>>
+              </div>
+            </div>
+            
+            <div class="layui-form-item">
+              <div class="layui-input-block">
+                <button class="layui-btn" type="submit">保存</button>
+                <a class="layui-btn layui-btn-primary" href="/admin.php?m=time<?= $row ? '&date=' . urlencode($row['date']) : '' ?>">返回</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/layuiadmin/layui/layui.js"></script>
+<script>
+layui.config({ base: '/admin/layuiadmin/' }).extend({ index: 'lib/index' }).use(['index', 'form'], function(){
+  layui.form.render();
+});
+</script>
+</body>
+</html>
